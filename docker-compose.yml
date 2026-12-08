@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  postgres:
+    container_name: semia_postgres
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-semia_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-semia_secret_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-semia_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - semia_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-semia_admin} -d ${POSTGRES_DB:-semia_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  semia_pgdata:
+    driver: local
